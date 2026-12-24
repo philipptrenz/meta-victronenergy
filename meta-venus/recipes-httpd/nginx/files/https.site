@@ -86,4 +86,7 @@ server {
         fastcgi_pass unix:@PHP_FPM_SOCKET@;
         include fastcgi.conf;
     }
+
+    # Locations of packages that handle their login themselves, see start-nginx.sh
+    include /run/nginx/locations-no-auth-https.d/*.conf;
 }

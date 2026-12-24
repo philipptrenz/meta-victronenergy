@@ -51,6 +51,8 @@ EOF
     install -m 644 ${UNPACKDIR}/gui-v2.php ${D}${WWW_ROOT}
     ln -s /run/www/index.php ${D}${WWW_ROOT}
 
+    install -d ${D}${sysconfdir}/nginx/locations-no-auth.d
+
     install -d "${D}/etc/venus/www.d"
     install -m 755 "${UNPACKDIR}/create-gui-redirect.sh" "${D}/etc/venus/www.d"
 

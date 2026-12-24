@@ -29,6 +29,19 @@ else
 	echo "error invalid secure level"
 fi
 
+# Locations of packages that handle their login themselves, such as for OCPP chargers: on https
+# when a security profile is chosen, also on http when it is 1: weak or 2: unsecure.
+link_no_auth() {
+    mkdir -p "/var/run/nginx/locations-no-auth-$1.d"
+    rm -f "/var/run/nginx/locations-no-auth-$1.d/"*
+    [ "$2" = yes ] || return 0
+    for i in /etc/nginx/locations-no-auth.d/*.conf; do
+        [ -f "$i" ] && ln -sf "$i" "/var/run/nginx/locations-no-auth-$1.d"
+    done
+}
+link_no_auth https "$([ "$secure" -le 2 ] && echo yes)"
+link_no_auth http "$([ "$secure" -eq 1 ] || [ "$secure" -eq 2 ] && echo yes)"
+
 # common script, e.g. used for hiawatha as well.
 for i in /etc/venus/www.d/*; do
 	[ ! -f "$i" ] && continue
