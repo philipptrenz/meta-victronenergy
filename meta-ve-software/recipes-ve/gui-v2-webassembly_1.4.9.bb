@@ -1,11 +1,10 @@
 include gui-v2.inc
 
 SRC_URI = " \
-	https://github.com/victronenergy/gui-v2/releases/download/v${PV}/venus-webassembly.zip;downloadfilename=venus-webassembly-${PV}.zip \
+	file:///home/ptrenz/claude-sessions/ocpp-server-gui/gui-v2-ocpp-ev-charger-discover-wasm.zip \
 	file://calc-gui-v2-wasm-sha26.sh \
 	file://localsettings \
 "
-SRC_URI[sha256sum] = "51a3edc11651ae7008dcad64cdcd1bee3bd1f69b959f448bf291d903d00f55f8"
 S = "${UNPACKDIR}/wasm"
 
 inherit localsettings www

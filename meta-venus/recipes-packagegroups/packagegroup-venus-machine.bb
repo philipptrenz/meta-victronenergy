@@ -121,3 +121,7 @@ RDEPENDS:${PN}:append = "${NETMON}"
 DBUS_SHELLY = " dbus-shelly"
 DBUS_SHELLY:ccgx = ""
 RDEPENDS:${PN}:append = "${DBUS_SHELLY}"
+
+DBUS_OCPP_SERVER = " dbus-ocpp-server"
+DBUS_OCPP_SERVER:ccgx = ""
+RDEPENDS:${PN}:append = "${DBUS_OCPP_SERVER}"

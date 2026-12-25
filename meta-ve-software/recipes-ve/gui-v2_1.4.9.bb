@@ -41,9 +41,9 @@ DAEMONTOOLS_SCRIPT = ". /etc/profile.d/qt6.sh && exec ${@softlimit(d, data=76800
 
 UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\S+)"
 SRC_URI = " \
-    gitsm://github.com/victronenergy/gui-v2.git;branch=main;protocol=ssh;user=git \
+    gitsm:///home/ptrenz/claude-sessions/ocpp-server-gui/gui-v2;protocol=file;nobranch=1 \
 "
-SRCREV = "6a2a3fbf9b7887a2de15574a53a1347c6cee3fdb"
+SRCREV = "d52e0e710a08713fd19a1650af77b8d873570b25"
 S = "${WORKDIR}/git"
 
 do_install:append() {
